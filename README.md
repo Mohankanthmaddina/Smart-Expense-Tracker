@@ -135,32 +135,6 @@ The project was initialized using **Spring Initializr** with the following confi
 ## Environment Variables (`.env`) Configuration
 
 All application properties in `application.properties` are mapped to environment variables with default fallback values.
-
-A sample template is available in [.env.example](file:///c:/Users/mohankanthmaddina/Desktop/Diligent/SmartExpenseTracker/.env.example). Copy it to `.env` to customize your local configuration:
-
-```env
-# Application & Server Settings
-SERVER_PORT=8080
-SPRING_APPLICATION_NAME=SmartExpenseTracker
-
-# Database Settings
-DB_URL=jdbc:h2:mem:expensedb
-DB_DRIVER=org.h2.Driver
-DB_USERNAME=sa
-DB_PASSWORD=
-
-# H2 Console Settings
-H2_CONSOLE_ENABLED=true
-H2_CONSOLE_PATH=/h2-console
-
-# JPA Settings
-JPA_DDL_AUTO=update
-JPA_SHOW_SQL=true
-
-# CORS & Custom Domain Settings (Comma-separated list or * for all)
-CORS_ALLOWED_ORIGINS=*
-```
-
 ---
 
 ## Prerequisites
