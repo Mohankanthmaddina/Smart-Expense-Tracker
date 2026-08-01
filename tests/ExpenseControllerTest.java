@@ -138,9 +138,10 @@ public class ExpenseControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message", containsString("deleted successfully")));
 
-        // Verify delete (404)
-        mockMvc.perform(get("/expenses/" + id))
-                .andExpect(status().isNotFound());
+        // Verify delete (not present in GET /expenses)
+        mockMvc.perform(get("/expenses"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.id == '" + id + "')]", hasSize(0)));
     }
 
     @Test
@@ -201,14 +202,6 @@ public class ExpenseControllerTest {
     }
 
     // --- EDGE CASE TEST CASES ---
-
-    @Test
-    void testGetExpenseByNonExistentId_Returns404() throws Exception {
-        mockMvc.perform(get("/expenses/non-existent-id-99999"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.error", is("Not Found")))
-                .andExpect(jsonPath("$.message", containsString("Expense not found with id: non-existent-id-99999")));
-    }
 
     @Test
     void testDeleteExpenseByNonExistentId_Returns404() throws Exception {

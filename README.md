@@ -9,7 +9,6 @@ A production-ready RESTful API built using Spring Boot for managing personal exp
 - Create a new expense (`POST /expenses`)
 - Duplicate expense detection and prevention (`HTTP 409 Conflict`)
 - Retrieve all expenses (`GET /expenses`)
-- Retrieve a single expense by ID (`GET /expenses/{id}`)
 - Filter expenses by category case-insensitively (`GET /expenses?category=Food`)
 - Calculate total expenses (`GET /expenses/total`)
 - Calculate total expenses by category (`GET /expenses/total?category=Food`)
@@ -269,7 +268,6 @@ app.cors.allowed-origins=https://yourcustomdomain.com,http://localhost:3000
 | POST | `/expenses` | Create a new expense |
 | GET | `/expenses` | Retrieve all expenses |
 | GET | `/expenses?category={category}` | Retrieve expenses filtered by category (case-insensitive) |
-| GET | `/expenses/{id}` | Retrieve a single expense by ID |
 | GET | `/expenses/total` | Calculate overall expense total |
 | GET | `/expenses/total?category={category}` | Calculate total expense for a specific category |
 | GET | `/expenses/total-by-category` | Retrieve expense totals grouped by category |
@@ -339,20 +337,6 @@ curl http://localhost:8083/expenses
 
 ```bash
 curl "http://localhost:8083/expenses?category=Food"
-```
-
----
-
-## 4. Retrieve a Single Expense by ID
-
-### Request
-
-**GET** `/expenses/{id}`
-
-### cURL
-
-```bash
-curl http://localhost:8083/expenses/c0a80101-8b9a-11ee-b9d1-0242ac120002
 ```
 
 ---

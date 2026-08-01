@@ -17,8 +17,6 @@ public interface ExpenseService {
 
     List<ExpenseDTO> getExpensesByCategory(String category);
 
-    ExpenseDTO getExpenseById(String id);
-
     BigDecimal getTotalExpenses(String category);
 
     List<CategoryTotalDTO> getTotalExpensesGroupedByCategory();

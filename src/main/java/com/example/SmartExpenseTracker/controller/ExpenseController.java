@@ -38,12 +38,6 @@ public class ExpenseController {
         return ResponseEntity.ok(expenses);
     }
 
-    // View a single expense by ID
-    @GetMapping("/{id}")
-    public ResponseEntity<ExpenseDTO> getExpenseById(@PathVariable("id") String id) {
-        return ResponseEntity.ok(expenseService.getExpenseById(id));
-    }
-
     // Calculate total expenses (overall or filtered by category)
     @GetMapping("/total")
     public ResponseEntity<Map<String, Object>> getTotalExpenses(

@@ -78,13 +78,6 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     @Override
-    public ExpenseDTO getExpenseById(String id) {
-        Expense expense = expenseRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Expense not found with id: " + id));
-        return mapToDTO(expense);
-    }
-
-    @Override
     public BigDecimal getTotalExpenses(String category) {
         if (category != null && !category.trim().isEmpty()) {
             return expenseRepository.findTotalExpensesByCategory(category.trim());
