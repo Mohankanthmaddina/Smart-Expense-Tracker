@@ -10,10 +10,6 @@ import com.example.SmartExpenseTracker.model.Expense;
 import com.example.SmartExpenseTracker.repository.CategoryRepository;
 import com.example.SmartExpenseTracker.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,20 +62,11 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     @Override
-    public Page<ExpenseDTO> getAllExpenses(String category, int page, int size, String sortBy, String sortDir) {
-        Sort sort = sortDir.equalsIgnoreCase(Sort.Direction.ASC.name()) ?
-                Sort.by(sortBy).ascending() : Sort.by(sortBy).descending();
-
-        Pageable pageable = PageRequest.of(page, size, sort);
-
-        Page<Expense> expensePage;
+    public List<ExpenseDTO> getAllExpenses(String category) {
         if (category != null && !category.trim().isEmpty()) {
-            expensePage = expenseRepository.findByCategoryNameIgnoreCase(category.trim(), pageable);
-        } else {
-            expensePage = expenseRepository.findAll(pageable);
+            return getExpensesByCategory(category.trim());
         }
-
-        return expensePage.map(this::mapToDTO);
+        return getAllExpenses();
     }
 
     @Override
@@ -91,7 +78,7 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     @Override
-    public ExpenseDTO getExpenseById(Long id) {
+    public ExpenseDTO getExpenseById(String id) {
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Expense not found with id: " + id));
         return mapToDTO(expense);
@@ -124,7 +111,7 @@ public class ExpenseServiceImpl implements ExpenseService {
 
     @Override
     @Transactional
-    public void deleteExpense(Long id) {
+    public void deleteExpense(String id) {
         if (!expenseRepository.existsById(id)) {
             throw new ResourceNotFoundException("Expense not found with id: " + id);
         }

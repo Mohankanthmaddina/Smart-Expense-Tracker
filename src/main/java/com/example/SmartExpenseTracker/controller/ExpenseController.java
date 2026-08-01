@@ -6,7 +6,6 @@ import com.example.SmartExpenseTracker.dto.MonthlySummaryDTO;
 import com.example.SmartExpenseTracker.service.ExpenseService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/expenses")
+@RequestMapping("/expenses")
 @CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class ExpenseController {
@@ -31,21 +30,17 @@ public class ExpenseController {
         return new ResponseEntity<>(createdExpense, HttpStatus.CREATED);
     }
 
-    // View all expenses or filter expenses by category with pagination and sorting
+    // View all expenses or filter expenses by category
     @GetMapping
-    public ResponseEntity<Page<ExpenseDTO>> getAllExpenses(
-            @RequestParam(value = "category", required = false) String category,
-            @RequestParam(value = "page", defaultValue = "0") int page,
-            @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sortBy", defaultValue = "date") String sortBy,
-            @RequestParam(value = "sortDir", defaultValue = "desc") String sortDir) {
-        Page<ExpenseDTO> expenses = expenseService.getAllExpenses(category, page, size, sortBy, sortDir);
+    public ResponseEntity<List<ExpenseDTO>> getAllExpenses(
+            @RequestParam(value = "category", required = false) String category) {
+        List<ExpenseDTO> expenses = expenseService.getAllExpenses(category);
         return ResponseEntity.ok(expenses);
     }
 
     // View a single expense by ID
     @GetMapping("/{id}")
-    public ResponseEntity<ExpenseDTO> getExpenseById(@PathVariable("id") Long id) {
+    public ResponseEntity<ExpenseDTO> getExpenseById(@PathVariable("id") String id) {
         return ResponseEntity.ok(expenseService.getExpenseById(id));
     }
 
@@ -80,7 +75,7 @@ public class ExpenseController {
 
     // Delete an expense by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Map<String, String>> deleteExpense(@PathVariable("id") Long id) {
+    public ResponseEntity<Map<String, String>> deleteExpense(@PathVariable("id") String id) {
         expenseService.deleteExpense(id);
         Map<String, String> response = new HashMap<>();
         response.put("message", "Expense deleted successfully with id: " + id);

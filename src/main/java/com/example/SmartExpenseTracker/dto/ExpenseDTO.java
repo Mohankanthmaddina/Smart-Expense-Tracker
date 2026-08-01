@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Builder
 public class ExpenseDTO {
 
-    private Long id;
+    private String id;
 
     @NotBlank(message = "Title is mandatory")
     private String title;
