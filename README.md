@@ -9,7 +9,6 @@ A production-ready RESTful API built using Spring Boot for managing personal exp
 - Create a new expense (`POST /expenses`)
 - Duplicate expense detection and prevention (`HTTP 409 Conflict`)
 - Retrieve all expenses (`GET /expenses`)
-- Retrieve a single expense by ID (`GET /expenses/{id}`)
 - Filter expenses by category case-insensitively (`GET /expenses?category=Food`)
 - Calculate total expenses (`GET /expenses/total`)
 - Calculate total expenses by category (`GET /expenses/total?category=Food`)
@@ -132,6 +131,36 @@ The project configuration details:
 
 ---
 
+## Environment Variables (`.env`) Configuration
+
+All application properties in `application.properties` are mapped to environment variables with fallback default values.
+
+Sample `.env` configuration:
+
+```env
+# Application & Server Settings
+SERVER_PORT=8083
+SPRING_APPLICATION_NAME=SmartExpenseTracker
+
+# Database Settings
+DB_URL=jdbc:h2:mem:expensedb
+DB_DRIVER=org.h2.Driver
+DB_USERNAME=root
+DB_PASSWORD=Mohan123
+
+# H2 Console Settings
+H2_CONSOLE_ENABLED=true
+H2_CONSOLE_PATH=/h2-console
+
+# JPA Settings
+JPA_DDL_AUTO=update
+JPA_SHOW_SQL=true
+
+# CORS & Custom Domain Settings (Comma-separated list or * for all)
+CORS_ALLOWED_ORIGINS=*
+```
+
+---
 
 ## Prerequisites
 
@@ -239,7 +268,6 @@ app.cors.allowed-origins=https://yourcustomdomain.com,http://localhost:3000
 | POST | `/expenses` | Create a new expense |
 | GET | `/expenses` | Retrieve all expenses |
 | GET | `/expenses?category={category}` | Retrieve expenses filtered by category (case-insensitive) |
-| GET | `/expenses/{id}` | Retrieve a single expense by ID |
 | GET | `/expenses/total` | Calculate overall expense total |
 | GET | `/expenses/total?category={category}` | Calculate total expense for a specific category |
 | GET | `/expenses/total-by-category` | Retrieve expense totals grouped by category |
@@ -309,20 +337,6 @@ curl http://localhost:8083/expenses
 
 ```bash
 curl "http://localhost:8083/expenses?category=Food"
-```
-
----
-
-## 4. Retrieve a Single Expense by ID
-
-### Request
-
-**GET** `/expenses/{id}`
-
-### cURL
-
-```bash
-curl http://localhost:8083/expenses/c0a80101-8b9a-11ee-b9d1-0242ac120002
 ```
 
 ---
